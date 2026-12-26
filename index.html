@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bookshelf App</title>
+    <script defer src="main.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+        <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+
+    <header>
+      <h1>Bookshelf</h1>
+      <div class="header-stats">
+        <div class="stat-item">
+          <div class="stat-num" id="statTotal">0</div>
+          <div class="stat-label">Total Buku</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num" id="statDone">0</div>
+          <div class="stat-label">Selesai</div>
+        </div>
+      </div>
+      <span class="header-tag">My Library</span>
+    </header>
+
+    <main>
+
+      <aside class="form-panel">
+
+        <div class="card">
+          <h2 class="card-title"><span class="icon">✦</span> Tambah Buku</h2>
+          <form id="bookForm" data-testid="bookForm">
+            <div class="form-group">
+              <label for="bookFormTitle">Judul</label>
+              <input id="bookFormTitle" type="text" placeholder="Nama buku…" required data-testid="bookFormTitleInput" />
+            </div>
+            <div class="form-group">
+              <label for="bookFormAuthor">Penulis</label>
+              <input id="bookFormAuthor" type="text" placeholder="Nama penulis…" required data-testid="bookFormAuthorInput" />
+            </div>
+            <div class="form-group">
+              <label for="bookFormYear">Tahun Terbit</label>
+              <input id="bookFormYear" type="number" placeholder="2024" min="1000" max="2099" required data-testid="bookFormYearInput" />
+            </div>
+            <div class="form-group">
+              <div class="checkbox-wrap">
+                <input id="bookFormIsComplete" type="checkbox" data-testid="bookFormIsCompleteCheckbox" />
+                <label for="bookFormIsComplete">Sudah selesai dibaca</label>
+              </div>
+            </div>
+            <button id="bookFormSubmit" type="submit" data-testid="bookFormSubmitButton">
+              Simpan ke rak — <span id="submitLabel">Belum dibaca</span>
+            </button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title"><span class="icon">⌕</span> Cari Buku</h2>
+          <form id="searchBook" data-testid="searchBookForm">
+            <div class="form-group" style="margin-bottom:0.8rem">
+              <label for="searchBookTitle">Judul buku</label>
+              <input id="searchBookTitle" type="text" placeholder="Ketik judul…" data-testid="searchBookFormTitleInput" />
+            </div>
+            <div class="search-row" style="margin-top:0.5rem">
+              <button id="searchSubmit" type="submit" data-testid="searchBookFormSubmitButton">Cari</button>
+              <button type="button" id="resetSearch" style="padding:0.65rem 1rem;background:var(--warm);color:var(--brown);border:none;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:0.88rem;font-weight:600;cursor:pointer;transition:background 0.2s;">Reset</button>
+            </div>
+          </form>
+        </div>
+
+
+      <div class="shelves-column">
+
+        <section class="shelf-section">
+          <div class="shelf-header">
+            <h2>Belum Selesai Dibaca</h2>
+            <span class="shelf-badge" id="badgeIncomplete">0</span>
+          </div>
+          <div id="incompleteBookList" data-testid="incompleteBookList"></div>
+        </section>
+
+        <section class="shelf-section">
+          <div class="shelf-header">
+            <h2>Selesai Dibaca</h2>
+            <span class="shelf-badge complete" id="badgeComplete">0</span>
+          </div>
+          <div id="completeBookList" data-testid="completeBookList"></div>
+        </section>
+
+      </div>
+    </main>
+
+    <div class="modal-overlay" id="editModal">
+      <div class="modal">
+        <h3 class="modal-title">✎ Edit Buku</h3>
+        <input type="hidden" id="editBookId" />
+        <div class="form-group">
+          <label for="editTitle">Judul</label>
+          <input id="editTitle" type="text" required />
+        </div>
+        <div class="form-group">
+          <label for="editAuthor">Penulis</label>
+          <input id="editAuthor" type="text" required />
+        </div>
+        <div class="form-group">
+          <label for="editYear">Tahun Terbit</label>
+          <input id="editYear" type="number" min="1000" max="2099" required />
+        </div>
+        <div class="form-group">
+          <div class="checkbox-wrap">
+            <input id="editIsComplete" type="checkbox" />
+            <label for="editIsComplete">Sudah selesai dibaca</label>
+          </div>
+        </div>
+        <div class="modal-buttons">
+          <button class="btn-cancel" id="modalCancel">Batal</button>
+          <button class="btn-save" id="modalSave">Simpan Perubahan</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast"></div>
+
+  </body>
+</html>
